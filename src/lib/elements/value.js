@@ -36,7 +36,9 @@ export let value_block = {
   defaults: {
     frame: 'none',
     control: 'value',
+    id: false,
     width: 'tiny',
+    icon: false,
     size: 'medium',
     content: '',
     contents: [],
@@ -44,7 +46,9 @@ export let value_block = {
   transform(args, ctx) {
     let value = {
       ...args,
-      type: 'field'
+      type: 'field',
+      id: args.id,
+      icon: args.icon,
     };
 
     let contents = isEmpty(args.contents) ? {
@@ -59,9 +63,11 @@ export let value_block = {
     let layout = 'indent-l';
     switch (args.width) {
       case 'medium':
-      case 'large':
-      case 'huge':
         layout = 'indent-lw';
+        break;
+
+      case 'large':
+        layout = 'indent-lxw';
         break;
         
       case 'huge':
