@@ -53,6 +53,26 @@ inc:
                           legend: "_{Alchemist\nClass DC}"
                           misc: false
 
+                  - section: "_{Versatile Vials}"
+                    contents:
+                      - row:
+                        contents:
+                          - h5: "_{Versatile Vials\nPer Day}"
+                          - spacer:
+                          - field: alchemist/versatile-vials/per-day
+                            control: value
+                            value: "4"
+                            border: full
+                            width: medium
+                          - spacer:
+                          - field: alchemist/versatile-vials/today
+                            label: "_{Today}"
+                            temp: true
+                            border: full
+                            width: large
+                      - p: "_{Throw as bombs or use for [action]Quick Alchemy[/action].}"
+                        optional: true
+
                       - row:
                         contents:
                           - calc:
@@ -80,54 +100,49 @@ inc:
                       - p: "_{Splash weapons don't add strength bonus to damage.}"
                         optional: true
 
-                  - section: "_{Archetype Feats}"
-                    contents:
-                      - article: "##:advanced-alchemy"
-                        title: "_{Advanced Alchemy}"
-                        cat: "_{Feat} 4"
-                        merge-bottom: false
+                      - hr:
+                        light: true
+                      - h5: "_{Quick Alchemy}"
+                      - action:
                         contents:
-                          - selectable: 'alchemist-advanced-alchemy'
+                          - row:
                             contents:
-                              - p: "_{Create 4 alchemical consumables during your daily preparations.}"
+                              - level-marker:
+                                level: 1
+                                marker: "_{Versatile\nVial}"
+                              - span: "&rarr;"
+                              - level-marker:
+                                level: 1
+                                marker: "_{Alchemical\nItems}"
+                          - p: "_{Swiftly mix up an infusion using a formula in your book, without spending the normal cost.}"
+                          - p: "_{These last only one round.}"
+                            optional: true
 
                       - article: "##:voluminous-vials"
                         title: "_{Voluminous Vials}"
-                        cat: "_{Feat} 6"
+                        cat: "_{Feat} 6 | 12 | 18"
                         merge-bottom: false
                         contents:
-                          - p: "_{Expert in Crafting}"
-                            icon: proficiency-expert
-                          - selectable: 'alchemist-voluminous-vials-1'
+                          - indent:
                             contents:
-                              - value-block: "5"
-                                content: "_{Versatile vials per day}"
+                              - p: "_{Expert in Crafting}"
+                                icon: proficiency-expert
+                              - p: "_{Versatile vials per day}:"
                           - row:
                             contents:
-                              - level: 12
+                              - selectable: 'alchemist-voluminous-vials-1'
                                 contents:
-                                  - selectable: 'alchemist-voluminous-vials-2'
-                                    contents:
-                                      - value-block: "6"
+                                  - value: "5"
                               - spacer:
-                              - level: 18
+                              - selectable: 'alchemist-voluminous-vials-2'
                                 contents:
-                                  - selectable: 'alchemist-voluminous-vials-3'
-                                    contents:
-                                      - value-block: "7"
+                                  - value: "6"
+                              - spacer:
+                              - selectable: 'alchemist-voluminous-vials-3'
+                                contents:
+                                  - value: "7"
+                              - spacer:
 
-                      - article: "##:alchemical-power"
-                        title: "_{Alchemical Power}"
-                        cat: "_{Feat} 12"
-                        merge-bottom: false
-                        contents:
-                          - selectable: 'alchemist-alchemical-power'
-                            contents:
-                              - p: "_{Master in Crafting}"
-                                icon: proficiency-master
-                              - p: "_{Expert in alchemist class DC}"
-                                icon: proficiency-expert
-                              - p: "_{Use your class DC for infused alchemical items you create.}"
 
                   - section: "_{Advanced Alchemy}"
                     flex: tiny
@@ -154,45 +169,33 @@ inc:
                                     control: checkbox
 
                   - tail:
-                  - spacer:
 
               - g:
                 contents:
-                  - section: "_{Versatile Vials}"
+
+                  - section: "_{Archetype Feats}"
                     contents:
-                      - row:
+                      - article: "##:advanced-alchemy"
+                        title: "_{Advanced Alchemy}"
+                        cat: "_{Feat} 4"
+                        merge-bottom: false
                         contents:
-                          - h5: "_{Versatile Vials\nPer Day}"
-                          - field: alchemist/versatile-vials/per-day
-                            control: value
-                            value: "4"
-                            border: full
-                            width: medium
-                          - spacer:
-                          - field: alchemist/versatile-vials/today
-                            label: "_{Today}"
-                            temp: true
-                            border: full
-                            width: large
-                      - p: "_{Throw as bombs or use for [action]Quick Alchemy[/action].}"
-                        optional: true
-                      - hr:
-                        light: true
-                      - h5: "_{Quick Alchemy}"
-                      - action:
-                        contents:
-                          - row:
+                          - selectable: 'alchemist-advanced-alchemy'
                             contents:
-                              - level-marker:
-                                level: 1
-                                marker: "_{Versatile\nVial}"
-                              - span: "&rarr;"
-                              - level-marker:
-                                level: 1
-                                marker: "_{Alchemical\nItems}"
-                          - p: "_{Swiftly mix up an infusion using a formula in your book, without spending the normal cost.}"
-                          - p: "_{These last only one round.}"
-                            optional: true
+                              - p: "_{Create 4 alchemical consumables during your daily preparations.}"
+
+                      - article: "##:alchemical-power"
+                        title: "_{Alchemical Power}"
+                        cat: "_{Feat} 12"
+                        merge-bottom: false
+                        contents:
+                          - selectable: 'alchemist-alchemical-power'
+                            contents:
+                              - p: "_{Master in Crafting}"
+                                icon: proficiency-master
+                              - p: "_{Expert in alchemist class DC}"
+                                icon: proficiency-expert
+                              - p: "_{Use your class DC for infused alchemical items you create.}"
 
                   - section: "_{Concoctions}"
                     mark: alchemist
@@ -203,7 +206,7 @@ inc:
                           class-level: "_{Alchemist\nLevel}"
                           basic-title: "_{Basic Concoction}"
                           advanced-title: "_{Advanced Concoction}"
-                          num: 2
+                          num: 3
                           lines: 4
 
                   - tail:
